@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.models.task import Priority
 
@@ -33,6 +33,15 @@ class LaunchRequest(BaseModel):
 
 class MessageSource(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+    @model_validator(mode="before")
+    @classmethod
+    def unnamed_direct_room(cls, value: object) -> object:
+        if isinstance(value, dict) and value.get("room_type") == "d":
+            name = value.get("room_name")
+            if name is None or (isinstance(name, str) and not name.strip()):
+                return {**value, "room_name": value.get("room_id")}
+        return value
 
     room_id: str = Field(min_length=1, max_length=64)
     room_name: str = Field(min_length=1, max_length=255)

@@ -5,11 +5,14 @@ import uuid
 
 import structlog
 from fastapi import FastAPI, Request
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api import access, auth, health, integrations, tags, tasks, users
 from app.config import get_settings
+from app.integrations.rocketchat.validation import integration_validation_message
 
 settings = get_settings()
 
@@ -32,6 +35,14 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "X-CSRF-Token", "X-Request-Id"],
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, error: RequestValidationError):
+    if request.url.path.startswith("/api/integrations/rocketchat/"):
+        # Older app packages only display string details, not Pydantic error arrays.
+        return JSONResponse({"detail": integration_validation_message(error.errors())}, status_code=422)
+    return await request_validation_exception_handler(request, error)
 
 
 @app.middleware("http")
