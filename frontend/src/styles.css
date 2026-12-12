@@ -337,7 +337,7 @@ a { color: var(--accent); }
 .comment-content header span { color: #7b8498; font-size: 9.5px; }
 .comment-content header time { margin-left: auto; color: #8a92a5; font-size: 9px; }
 .comment-content p { margin: 7px 0 0; color: #3f4961; font-size: 11px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
-.comment-content p a { color: #5265c7; text-decoration: underline; text-decoration-color: #c4caec; text-underline-offset: 2px; }
+.comment-content p a, .task-description a { color: #5265c7; text-decoration: underline; text-decoration-color: #c4caec; text-underline-offset: 2px; }
 .comment-image-list { display: grid; gap: 8px; margin-top: 9px; }
 .comment-image-preview { display: block; width: fit-content; max-width: 100%; overflow: hidden; border: 1px solid #dfe3ec; border-radius: 8px; background: #f6f7fa; }
 .comment-image-preview:focus-visible { outline: 3px solid #dfe2ff; border-color: var(--accent); }

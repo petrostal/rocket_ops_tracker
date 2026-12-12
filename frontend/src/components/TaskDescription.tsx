@@ -1,5 +1,6 @@
 import { ListChecks } from 'lucide-react';
 import { useRef } from 'react';
+import { LinkedText } from './LinkedText';
 
 const checklistLine = /^(\s*[-*+]\s+\[)([ xX])(\]\s+)(.*)$/;
 const checklistPlaceholder = 'Пункт чек-листа';
@@ -50,11 +51,11 @@ export function TaskDescription({ value, disabled = false, onToggle }: TaskDescr
   if (!value) return <p className="muted">Описание не добавлено</p>;
   return <div className="task-description">{value.split('\n').map((line, index) => {
     const match = checklistLine.exec(line);
-    if (!match) return <div className="description-line" key={index}>{line || '\u00a0'}</div>;
+    if (!match) return <div className="description-line" key={index}><LinkedText text={line || '\u00a0'} /></div>;
     const checked = match[2].toLowerCase() === 'x';
     return <label className={`checklist-item ${checked ? 'completed' : ''}`} key={index}>
       <input type="checkbox" checked={checked} disabled={disabled || !onToggle} onChange={(event) => onToggle?.(index, event.target.checked)} />
-      <span>{match[4] || 'Без названия'}</span>
+      <span><LinkedText text={match[4] || 'Без названия'} /></span>
     </label>;
   })}</div>;
 }
